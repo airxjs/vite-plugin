@@ -255,13 +255,14 @@
     {
       "id": "TASK-0014",
       "title": "为 vite-plugin-airx 补充零依赖 smoke 测试套件",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "owner": "ai-copilot",
       "summary": "生态审计(TASK-0108)标记 vite-plugin-airx 无任何自动化测试（🟡 中风险）。用 node:test 对构建产物做行为级 smoke 测试，覆盖 automatic/classic 两种运行时、默认值与自定义 importSource、既有 esbuild 配置透传、输入 config 不被修改；不新增运行时依赖。",
-      "updatedAt": "2026-11-28T02:19:54.867Z",
+      "updatedAt": "2026-11-28T02:25:58.067Z",
       "links": [
-        "README.md",
-        "source/index.ts"
+        ".projitive/reports/TASK-0014.execution-report.md",
+        "test/plugin.test.mjs",
+        "https://github.com/airxjs/vite-plugin/pull/3"
       ],
       "roadmapRefs": [
         "ROADMAP-0002"
@@ -275,10 +276,10 @@
       ],
       "dependencies": [],
       "subState": {
-        "phase": "implementation",
-        "confidence": 0.8
+        "phase": "testing",
+        "confidence": 0.9
       },
-      "recordVersion": 2
+      "recordVersion": 3
     }
   ],
   "roadmaps": [
@@ -300,7 +301,7 @@
     }
   ],
   "meta": {
-    "tasks_version": 47,
+    "tasks_version": 48,
     "roadmaps_version": 5,
     "store_schema_version": 3
   },
@@ -308,9 +309,9 @@
     "tasks_markdown": {
       "name": "tasks_markdown",
       "dirty": false,
-      "lastSourceVersion": 47,
-      "lastBuiltAt": "2026-11-28T02:19:54.872Z",
-      "recordVersion": 139
+      "lastSourceVersion": 48,
+      "lastBuiltAt": "2026-11-28T02:25:58.075Z",
+      "recordVersion": 142
     },
     "roadmaps_markdown": {
       "name": "roadmaps_markdown",
