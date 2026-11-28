@@ -16,6 +16,8 @@
       "roadmapRefs": [
         "ROADMAP-0001"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "recordVersion": 3
     },
     {
@@ -33,6 +35,8 @@
       "roadmapRefs": [
         "ROADMAP-0001"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "recordVersion": 3
     },
     {
@@ -50,6 +54,8 @@
       "roadmapRefs": [
         "ROADMAP-0001"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "subState": {
         "phase": "implementation",
         "confidence": 1,
@@ -71,6 +77,8 @@
       "roadmapRefs": [
         "ROADMAP-0001"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "subState": {
         "phase": "implementation",
         "confidence": 1,
@@ -92,6 +100,8 @@
       "roadmapRefs": [
         "ROADMAP-0002"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "subState": {
         "phase": "implementation",
         "confidence": 1,
@@ -113,6 +123,8 @@
       "roadmapRefs": [
         "ROADMAP-0002"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "subState": {
         "phase": "discovery",
         "confidence": 0.8,
@@ -134,6 +146,8 @@
       "roadmapRefs": [
         "ROADMAP-0002"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "subState": {
         "phase": "implementation",
         "confidence": 1,
@@ -155,6 +169,8 @@
       "roadmapRefs": [
         "ROADMAP-0002"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "recordVersion": 3
     },
     {
@@ -170,6 +186,8 @@
       "roadmapRefs": [
         "ROADMAP-0001"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "recordVersion": 3
     },
     {
@@ -185,6 +203,8 @@
       "roadmapRefs": [
         "ROADMAP-0001"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "recordVersion": 3
     },
     {
@@ -200,6 +220,8 @@
       "roadmapRefs": [
         "ROADMAP-0001"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "recordVersion": 3
     },
     {
@@ -211,6 +233,8 @@
       "updatedAt": "2026-03-30T13:11:37.415Z",
       "links": [],
       "roadmapRefs": [],
+      "acceptanceCriteria": [],
+      "dependencies": [],
       "recordVersion": 3
     },
     {
@@ -224,6 +248,37 @@
       "roadmapRefs": [
         "ROADMAP-0002"
       ],
+      "acceptanceCriteria": [],
+      "dependencies": [],
+      "recordVersion": 3
+    },
+    {
+      "id": "TASK-0014",
+      "title": "为 vite-plugin-airx 补充零依赖 smoke 测试套件",
+      "status": "DONE",
+      "owner": "ai-copilot",
+      "summary": "生态审计(TASK-0108)标记 vite-plugin-airx 无任何自动化测试（🟡 中风险）。用 node:test 对构建产物做行为级 smoke 测试，覆盖 automatic/classic 两种运行时、默认值与自定义 importSource、既有 esbuild 配置透传、输入 config 不被修改；不新增运行时依赖。",
+      "updatedAt": "2026-11-28T02:25:58.067Z",
+      "links": [
+        ".projitive/reports/TASK-0014.execution-report.md",
+        "test/plugin.test.mjs",
+        "https://github.com/airxjs/vite-plugin/pull/3"
+      ],
+      "roadmapRefs": [
+        "ROADMAP-0002"
+      ],
+      "acceptanceCriteria": [
+        "test/ 下新增 node:test 用例，覆盖 automatic 与 classic 两种 runtime 的 config() 输出",
+        "覆盖默认值、自定义 importSource、已有 esbuild 字段透传、输入 config 不变更、默认导出与命名导出一致",
+        "package.json 增加 test 脚本（build 后运行 node --test），不新增依赖",
+        "npm run lint / npx tsc --noEmit / npm test 全部退出码 0",
+        "治理报告落 .projitive/reports/TASK-0014.execution-report.md"
+      ],
+      "dependencies": [],
+      "subState": {
+        "phase": "testing",
+        "confidence": 0.9
+      },
       "recordVersion": 3
     }
   ],
@@ -246,7 +301,7 @@
     }
   ],
   "meta": {
-    "tasks_version": 45,
+    "tasks_version": 48,
     "roadmaps_version": 5,
     "store_schema_version": 3
   },
@@ -254,9 +309,9 @@
     "tasks_markdown": {
       "name": "tasks_markdown",
       "dirty": false,
-      "lastSourceVersion": 45,
-      "lastBuiltAt": "2026-04-08T11:27:05.327Z",
-      "recordVersion": 133
+      "lastSourceVersion": 48,
+      "lastBuiltAt": "2026-11-28T02:25:58.075Z",
+      "recordVersion": 142
     },
     "roadmaps_markdown": {
       "name": "roadmaps_markdown",

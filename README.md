@@ -81,6 +81,16 @@ export default defineConfig({
 
 见 `examples/minimal/` 目录，包含完整的最小可运行示例。
 
+## 测试
+
+本项目使用 Node 内置 test runner（`node:test` + `node:assert/strict`）做插件行为的 smoke 测试，**不引入任何测试依赖**。
+
+```bash
+npm test
+```
+
+该命令会先执行 `npm run build`（`tsc` 编译到 `output/`），再用 `node --test test/*.test.mjs` 运行 `test/` 下的测试文件。要求 Node.js 18+（使用 `node --test`）。
+
 ## 配置参考
 
 ### 可选配置
