@@ -7,7 +7,7 @@ export interface AirxPluginOptions {
      */
     runtime?: 'automatic' | 'classic';
     /**
-     * automatic 模式下的导入源，对应 esbuild 的 jsxImportSource。
+     * automatic 模式下的导入源，对应 oxc 的 jsx.importSource 或 esbuild 的 jsxImportSource。
      * 默认值: airx
      */
     importSource?: string;
@@ -16,7 +16,8 @@ export interface AirxPluginOptions {
  * 创建 Airx 的 Vite 插件。
  *
  * 插件默认启用 automatic JSX 运行时（jsxImportSource: airx），
- * 同时支持 classic 模式向后兼容。
+ * 同时支持 classic 模式向后兼容。Vite 8 及以上使用 oxc 配置，
+ * 旧版 Vite 继续使用 esbuild 配置。
  *
  * @returns Vite 插件对象。
  *
