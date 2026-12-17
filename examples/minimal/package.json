@@ -9,10 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "airx": "^0.7.1"
+    "airx": "0.10.0"
   },
   "devDependencies": {
-    "vite": "^5.0.0",
+    "vite": "^8.4.4",
     "vite-plugin-airx": "file:../..",
     "typescript": "^5.0.0"
   }

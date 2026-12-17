@@ -44,12 +44,18 @@ airx.createApp(airx.createElement(App)).mount(
 
 ## 工作原理
 
-默认模式（automatic）通过 Vite `config` 钩子注入以下 esbuild 配置：
+插件通过 Vite `config` 钩子注入 JSX 转换配置：
 
-| 配置项 | 值 | 说明 |
-|--------|-----|------|
-| `jsx` | `'automatic'` | 启用自动 JSX 运行时 |
-| `jsxImportSource` | `'airx'` | 指向 `airx/jsx-runtime` |
+- **Vite 8+**：自动使用 Oxc 配置（`oxc.jsx`），不再触发 `esbuild` 配置弃用警告。
+- **Vite 5–7**：继续使用 `esbuild` 配置，保持向后兼容。
+
+automatic 模式默认值：
+
+| 模式 | 配置 | 值 |
+|------|------|----|
+| Vite 8+ | `oxc.jsx` | `{ runtime: 'automatic', importSource: 'airx' }` |
+| Vite 5–7 | `esbuild.jsx` | `'automatic'` |
+| Vite 5–7 | `esbuild.jsxImportSource` | `'airx'` |
 
 如果你需要兼容旧项目，也可以切回 classic 模式：
 
@@ -73,13 +79,23 @@ export default defineConfig({
 | Vite 5.x | ✅ 官方支持 | peerDependency 明确声明 |
 | Vite 6.x | ✅ 官方支持 | peerDependency 明确声明 |
 | Vite 7.x | ✅ 官方支持 | peerDependency 明确声明 |
-| Vite 8.x | ✅ 官方支持 | 兼容 Rolldown 构建链路，JSX 配置仍通过 `esbuild` 生效 |
+| Vite 8.x | ✅ 官方支持 | 自动切换到 Oxc / Rolldown 原生配置 |
 
-> 说明：Vite 8 使用 Rolldown 作为内部构建工具，但 JSX 转换配置仍通过 Vite 的 `esbuild` 选项统一接入。
+> 说明：Vite 8 使用 Rolldown 与 Oxc 作为默认构建和转换链路。插件会根据 Vite 主版本自动选择 `oxc` 或 `esbuild` 配置。
 
 ## 示例
 
 见 `examples/minimal/` 目录，包含完整的最小可运行示例。
+
+## 测试
+
+插件使用 Node 内置 test runner，不增加运行时依赖：
+
+```bash
+npm test
+```
+
+测试覆盖 Vite 8 的 Oxc 自动/经典 JSX 转换、Vite 5–7 的 esbuild 回退配置，以及真实 Vite 构建产物。
 
 ## 配置参考
 
@@ -90,25 +106,20 @@ export default defineConfig({
 | `runtime` | `'automatic' \| 'classic'` | `'automatic'` | 选择 JSX 运行时模式 |
 | `importSource` | `string` | `'airx'` | automatic 模式下的导入源 |
 
-classic 模式使用固定注入：
+classic 模式使用固定注入（Vite 8+ 对应 Oxc `pragma` / `pragmaFrag`，Vite 5–7 对应 esbuild `jsxFactory` / `jsxFragment`）：
 
 - `jsxFactory`: `__airx__.createElement`
 - `jsxFragment`: `__airx__.Fragment`
 - `jsxInject`: `import * as __airx__ from 'airx'`
 
-## 演进路线
+## 版本兼容
 
-### v0.2.x（当前）
+### v0.10.x（当前）
 
-- 零配置插件
-- 支持 Vite 5.x
-- 最小 JSX 注入
-
-### v0.3.x（计划中）
-
-- 支持 Vite 6.x
-- 配置选项扩展
-- 完整的 CI 验证
+- 对齐 `airx@0.10.0`，同时保留 `airx@0.7.x` 兼容范围
+- 支持 Vite 5.x / 6.x / 7.x / 8.x
+- Vite 8+ 自动启用 Oxc 配置
+- 完整的单元测试、集成构建测试和统一发布流程
 
 ### v1.0.0（计划中）
 
